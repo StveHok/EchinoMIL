@@ -1,0 +1,94 @@
+# Aggregator and partial fine-tuning ablation configurations (fixed Swin-T 769-d instance features)
+experiment_name: ablation_aggregators
+seed: 44
+num_folds: 5
+threshold: 0.5
+input_dim: 769
+include_image_prob: true
+
+aggregators:
+  prob_mean:
+    method: probability_mean
+    trainable: false
+    description: "Untrained arithmetic mean of image-level CE probabilities."
+
+  feature_mean:
+    method: feature_mean
+    trainable: true
+    hidden_dim: 256
+    dropout: 0.25
+    epochs: 300
+    patience: 40
+    optimizer: adamw
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    selection_metric: patient_auc
+
+  gated_attention:
+    method: gated_attention
+    trainable: true
+    hidden_dim: 256
+    attn_dim: 128
+    dropout: 0.25
+    epochs: 300
+    patience: 40
+    optimizer: adamw
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    selection_metric: patient_auc
+
+  set_transformer:
+    method: set_transformer
+    trainable: true
+    hidden_dim: 256
+    n_heads: 4
+    n_inducing: 8
+    n_isab: 1
+    n_seeds: 1
+    dropout: 0.25
+    epochs: 200
+    patience: 30
+    optimizer: adamw
+    scheduler: cosine
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    selection_metric: patient_auc
+
+  mamba_style:
+    method: mamba_style
+    trainable: true
+    d_model: 256
+    hidden_dim: 256
+    d_state: 16
+    d_conv: 4
+    expand: 2
+    n_layers: 1
+    attn_dim: 128
+    dropout: 0.25
+    order_by_prob: true
+    ordering: image_ce_prob_ascending
+    epochs: 200
+    patience: 30
+    optimizer: adamw
+    scheduler: cosine
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    selection_metric: patient_auc
+
+partial_finetune:
+  variants:
+    - last_block
+    - last_stage
+  backbone: swin_t
+  input_size: 224
+  max_frames_per_forward: 8
+  grad_accum_steps: 8
+  grad_clip_norm: 1.0
+  epochs: 50
+  patience: 10
+  optimizer: adamw
+  encoder_lr: 5.0e-6
+  aggregator_lr: 1.0e-4
+  encoder_weight_decay: 1.0e-3
+  aggregator_weight_decay: 1.0e-4
+  selection_metric: patient_auc

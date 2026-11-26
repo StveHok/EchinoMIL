@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: "EchinoMIL: Patient-level gated-attention multiple instance learning for hepatic echinococcosis ultrasound"
+message: "If you use this software in your research, please cite the associated manuscript and software release."
+type: software
+version: "1.0.0"
+date-released: "2026-11-26"
+license: MIT
+repository-code: "https://github.com/StveHok/EchinoMIL"
+url: "https://github.com/StveHok/EchinoMIL"
+# Update placeholder author details and ORCIDs prior to final camera-ready archival
+authors:
+  - family-names: "Author"
+    given-names: "First"
+    email: "author@example.com"
+  - family-names: "Author"
+    given-names: "Second"
+  - family-names: "Author"
+    given-names: "Corresponding"
+    email: "corresponding@example.com"
+keywords:
+  - hepatic echinococcosis
+  - alveolar echinococcosis
+  - cystic echinococcosis
+  - medical ultrasound
+  - multiple instance learning
+  - gated attention
+  - Swin Transformer
+  - deep learning
+preferred-citation:
+  type: article
+  title: "Patient-level deep learning differentiates alveolar and cystic echinococcosis across heterogeneous ultrasound archives"
+  journal: "Nature Communications"
+  year: 2026
+  authors:
+    - family-names: "Author"
+      given-names: "First"
+    - family-names: "Author"
+      given-names: "Second"
+    - family-names: "Author"
+      given-names: "Corresponding"

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "description": "Five-fold scalar temperature scaling template for EchinoMIL patient-level logits. Values shown are the manuscript 5-fold inner-validation reference temperatures; replace with temperatures fitted on your own inner-validation splits when retraining.",
+  "reference_values_note": "Manuscript reference values fitted on inner validation patient logits via LBFGS NLL minimization.",
+  "threshold": 0.5,
+  "num_folds": 5,
+  "temperatures": [
+    2.887203,
+    2.042267,
+    2.102240,
+    2.036165,
+    25.811550
+  ],
+  "folds": {
+    "0": 2.887203,
+    "1": 2.042267,
+    "2": 2.102240,
+    "3": 2.036165,
+    "4": 25.811550
+  }
+}

@@ -1,0 +1,61 @@
+# Encoder ablation configuration: two-stage EfficientNet-B2 + Gated Attention MIL
+experiment_name: ablation_efficientnet_b2
+seed: 44
+num_folds: 5
+inner_val_ratio: 0.15
+threshold: 0.5
+label_map:
+  AE: 0
+  CE: 1
+
+roi:
+  black_threshold: 18
+  top_ignore_ratio: 0.06
+  left_ignore_ratio: 0.14
+  right_ignore_ratio: 0.14
+  bottom_ignore_ratio: 0.02
+  pad_ratio: 0.08
+  min_area_ratio: 0.08
+
+stage1:
+  backbone: efficientnet_b2
+  pretrained: true
+  input_size: 384
+  batch_size: 16
+  epochs: 100
+  freeze_epochs: 10
+  patience: 15
+  optimizer: adamw
+  lr_head: 5.0e-4
+  lr_backbone: 1.0e-5
+  weight_decay: 1.0e-3
+  dropout: 0.3
+  label_smoothing: 0.1
+  mixup_alpha: 0.2
+  mixup_epoch_fraction: 0.8
+  scheduler: cosine
+  warmup_epochs: 5
+  selection_metric: image_auc
+  class_weighting: inverse_frequency
+  amp: true
+
+stage2:
+  aggregator: gated_attention
+  include_image_prob: true
+  input_dim: 1409
+  hidden_dim: 256
+  attn_dim: 128
+  dropout: 0.25
+  epochs: 300
+  patience: 40
+  optimizer: adamw
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  selection_metric: patient_auc
+  class_weighting: inverse_frequency
+
+calibration:
+  method: temperature_scaling
+  optimizer: lbfgs
+  fit_split: val
+  threshold: 0.5
