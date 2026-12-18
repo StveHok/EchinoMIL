@@ -6,8 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch 2.8](https://img.shields.io/badge/PyTorch-2.8.0-ee4c2c.svg)](https://pytorch.org/)
 
-Official source code accompanying the manuscript:
-> *Patient-level deep learning differentiates alveolar and cystic echinococcosis across heterogeneous ultrasound archives* (*Nature Communications*, 2026).
+This repository contains the software described in the manuscript *Archive-compatible ultrasound AI for patient-level subtyping of hepatic echinococcosis in remote endemic settings*.
 
 ---
 
@@ -455,13 +454,13 @@ checkpoints/echinomil/
 
 This software is released under the [MIT License](LICENSE).
 
-If you use `EchinoMIL` in your research, please cite [CITATION.cff](CITATION.cff) and the associated manuscript:
+If you use EchinoMIL in your research, please cite the software version you used. The [citation metadata](CITATION.cff) and BibTeX entry below refer to version 1.0.0.
 
 ```bibtex
-@article{echinomil2026,
-  title   = {Patient-level deep learning differentiates alveolar and cystic echinococcosis across heterogeneous ultrasound archives},
-  author  = {Author, First and Author, Second and Author, Corresponding},
-  journal = {Nature Communications},
+@software{suo2026echinomil,
+  author  = {Suo, Hao},
+  title   = {{EchinoMIL}: Patient-level gated-attention multiple instance learning for hepatic echinococcosis ultrasound},
+  version = {1.0.0},
   year    = {2026},
   url     = {https://github.com/StveHok/EchinoMIL}
 }
